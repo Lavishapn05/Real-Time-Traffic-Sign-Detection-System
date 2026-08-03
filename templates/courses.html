@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block body %}
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header py-6 my-6 mt-0 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container text-center">
+            <h1 class="display-4 text-white animated slideInDown mb-4">Methodology</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
+                    <li class="breadcrumb-item text-primary active" aria-current="page">Methodology</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header End -->
+    
+
+    
+    <div class="container-xxl py-6">
+        <div class="container">
+            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h6 class="text-primary text-uppercase mb-2">Technical Architecture</h6>
+                <h1 class="display-6 mb-4">How Our Traffic Sign Inference Engine Operates</h1>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="courses-item d-flex flex-column bg-light overflow-hidden h-100">
+                        <div class="text-center p-4 pt-0">
+                            <div class="d-inline-block bg-primary text-white fs-5 py-1 px-4 mb-4">Phase 1</div>
+                            <h5 class="mb-3">YOLOv8 Deep Learning Model</h5>
+                            <p>Processes incoming input frames (via image uploads or streaming webcams) down to a pixel constraint layout matching the custom trained weight parameters loaded via <code>best-1.pt</code>.</p>
+                            <ol class="breadcrumb justify-content-center mb-0">
+                                <li class="breadcrumb-item small"><i class="fa fa-microchip text-primary me-2"></i>Ultralytics Engine</li>
+                                <li class="breadcrumb-item small"><i class="fa fa-bolt text-primary me-2"></i>~42ms Inference</li>
+                            </ol>
+                        </div>
+                        <div class="position-relative mt-auto">
+                            <img class="img-fluid" src="/static/img/traffic-9.jpg" alt="YOLOv8 Engine Processing">
+                            <div class="courses-overlay">
+                                <span class="text-white px-3 text-center">Tensor Regression & Bounding Box Overlays</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="courses-item d-flex flex-column bg-light overflow-hidden h-100">
+                        <div class="text-center p-4 pt-0">
+                            <div class="d-inline-block bg-primary text-white fs-5 py-1 px-4 mb-4">Phase 2</div>
+                            <h5 class="mb-3">Index Tensor & Array Mapping</h5>
+                            <p>Intercepts integer index arrays derived from prediction matrices, matching target keys across a 18-class numerical dictionary translation schema inside <code>CLASS_MAPPING</code>.</p>
+                            <ol class="breadcrumb justify-content-center mb-0">
+                                <li class="breadcrumb-item small"><i class="fa fa-list text-primary me-2"></i>18 Class Tensors</li>
+                                <li class="breadcrumb-item small"><i class="fa fa-code text-primary me-2"></i>Data Mapping</li>
+                            </ol>
+                        </div>
+                        <div class="position-relative mt-auto">
+                            <img class="img-fluid" src="/static/img/traffic-10.jpg" alt="Data Mapping Layer">
+                            <div class="courses-overlay">
+                                <span class="text-white px-3 text-center">Class Extraction Layer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="courses-item d-flex flex-column bg-light overflow-hidden h-100">
+                        <div class="text-center p-4 pt-0">
+                            <div class="d-inline-block bg-primary text-white fs-5 py-1 px-4 mb-4">Phase 3</div>
+                            <h5 class="mb-3">Dynamic JSON Recommendations</h5>
+                            <p>Queries metadata asynchronously using localized configuration maps out of <code>traffic.json</code> to output real-time human-readable safety decisions, instructions, and advisory tags.</p>
+                            <ol class="breadcrumb justify-content-center mb-0">
+                                <li class="breadcrumb-item small"><i class="fa fa-database text-primary me-2"></i>traffic.json</li>
+                                <li class="breadcrumb-item small"><i class="fa fa-check text-primary me-2"></i>Decoupled Logic</li>
+                            </ol>
+                        </div>
+                        <div class="position-relative mt-auto">
+                            <img class="img-fluid" src="/static/img/traffic-14.jpg" alt="Metadata Config Engine">
+                            <div class="courses-overlay">
+                                <span class="text-white px-3 text-center">Real-time Safety Feedback Matrix</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    {% endblock body %}

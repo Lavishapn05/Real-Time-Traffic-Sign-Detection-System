@@ -1,0 +1,130 @@
+{
+  "classes": [
+    {
+      "id": 0,
+      "class_name": "Hazard",
+      "display_name": "Hazard Ahead",
+      "type": "Warning",
+      "recommendation": "Caution: Hazardous road conditions ahead. Reduce your speed and stay alert."
+    },
+    {
+      "id": 1,
+      "class_name": "L",
+      "display_name": "Sharp Left Turn",
+      "type": "Warning",
+      "recommendation": "Sharp left turn ahead. Slow down and prepare to align your vehicle left."
+    },
+    {
+      "id": 2,
+      "class_name": "No Entry",
+      "display_name": "No Entry",
+      "type": "Regulatory",
+      "recommendation": "DANGER: Do not enter this roadway. Find an alternative route immediately."
+    },
+    {
+      "id": 3,
+      "class_name": "R",
+      "display_name": "Sharp Right Turn",
+      "type": "Warning",
+      "recommendation": "Sharp right turn ahead. Slow down and prepare to align your vehicle right."
+    },
+    {
+      "id": 4,
+      "class_name": "Round-About",
+      "display_name": "Roundabout",
+      "type": "Information",
+      "recommendation": "Approaching roundabout. Slow down, yield to traffic inside the loop, and prepare to merge."
+    },
+    {
+      "id": 5,
+      "class_name": "Speed Bump Ahead",
+      "display_name": "Speed Bump Ahead",
+      "type": "Warning",
+      "recommendation": "Vertical deflection ahead. Reduce speed to cross the speed bump comfortably."
+    },
+    {
+      "id": 6,
+      "class_name": "Speed Limit -100-",
+      "display_name": "Speed Limit 100 km/h",
+      "type": "Regulatory",
+      "recommendation": "Maximum legal speed is 100 km/h. Adjust spacing accordingly for high-speed travel."
+    },
+    {
+      "id": 7,
+      "class_name": "Speed Limit -60-",
+      "display_name": "Speed Limit 60 km/h",
+      "type": "Regulatory",
+      "recommendation": "Standard transit speed zone limit: 60 km/h max. Watch for surrounding vehicles."
+    },
+    {
+      "id": 8,
+      "class_name": "Speed Limit -70-",
+      "display_name": "Speed Limit 70 km/h",
+      "type": "Regulatory",
+      "recommendation": "Mid-tier transit speed zone limit: 70 km/h max. Maintain consistent spacing."
+    },
+    {
+      "id": 9,
+      "class_name": "Speed Limit -80-",
+      "display_name": "Speed Limit 80 km/h",
+      "type": "Regulatory",
+      "recommendation": "Expressway entry speed zone limit: 80 km/h max. Check blind spots."
+    },
+    {
+      "id": 10,
+      "class_name": "Speed Limit 30",
+      "display_name": "Speed Limit 30 km/h",
+      "type": "Regulatory",
+      "recommendation": "Slow zone limit: 30 km/h max. Highly critical area (school/residential), watch for pedestrians."
+    },
+    {
+      "id": 11,
+      "class_name": "Stop",
+      "display_name": "Stop Sign",
+      "type": "Regulatory",
+      "recommendation": "CRITICAL: Bring your vehicle to a complete stop before the line. Check all directions."
+    },
+    {
+      "id": 12,
+      "class_name": "do_not_turn_l",
+      "display_name": "No Left Turn",
+      "type": "Regulatory",
+      "recommendation": "Regulatory Restriction: Left turns are prohibited at this intersection."
+    },
+    {
+      "id": 13,
+      "class_name": "do_not_turn_r",
+      "display_name": "No Right Turn",
+      "type": "Regulatory",
+      "recommendation": "Regulatory Restriction: Right turns are prohibited at this intersection."
+    },
+    {
+      "id": 14,
+      "class_name": "green_traffic_light",
+      "display_name": "Green Traffic Light",
+      "type": "Signal",
+      "recommendation": "Intersection Clear: Proceed through the intersection with caution if safe."
+    },
+    {
+      "id": 15,
+      "class_name": "red_traffic_light",
+      "display_name": "Red Traffic Light",
+      "type": "Signal",
+      "recommendation": "Stop Required: Halt completely behind the line and wait for a green signal."
+    },
+    {
+      "id": 16,
+      "class_name": "yellow_traffic_light",
+      "display_name": "Yellow Traffic Light",
+      "type": "Signal",
+      "recommendation": "Prepare to Stop: Clear the intersection safely or slow to a halt if behind the line."
+    },
+    {
+      "id": 17,
+      "class_name": "yield sign",
+      "display_name": "Yield Sign",
+      "type": "Regulatory",
+      "recommendation": "Give Way: Yield the right-of-way to oncoming traffic and cross-street drivers."
+    }
+  ]
+}

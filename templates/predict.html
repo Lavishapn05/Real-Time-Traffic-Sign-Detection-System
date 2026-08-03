@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block body %}
+
+<!-- Page Header Start -->
+    <div class="container-fluid page-header py-6 my-6 mt-0 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container text-center">
+            <h1 class="display-4 text-white animated slideInDown mb-4">Prediction</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
+                    <li class="breadcrumb-item text-primary active" aria-current="page">Prediction</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header End -->
+        <section class="section-top">
+            <div class="container">
+                <div class="col-lg-10 offset-lg-1 text-center">
+                    <div class="section-top-title wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.3s" data-wow-offset="0">
+                        <h1>Traffic Sign Detection</h1>
+                        
+                    </div></div></div></section>  
+        <section class="our_event section-padding">
+            <div class="container">
+                <div class="row">   
+                    <div class="col-lg-8 col-sm-8 col-xs-12">
+                        <div class="single_event_single">
+                            
+                            <div class="text-center" style="margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 15px;">
+                                <a href="{{ url_for('predict', mode='upload') }}" class="btn {% if mode != 'webcam' %}btn-success{% else %}btn-outline-secondary{% endif %}" style="margin-right: 10px;">
+                                    <i class="fa fa-upload"></i> Upload Photo Mode
+                                </a>
+                                <a href="{{ url_for('predict', mode='webcam') }}" class="btn {% if mode == 'webcam' %}btn-success{% else %}btn-outline-secondary{% endif %}">
+                                    <i class="fa fa-camera"></i> Live Webcam Mode
+                                </a>
+                            </div>
+
+                            {% if mode == 'webcam' %}
+                            <div class="single_event_text_single" style="margin-bottom: 30px;">
+                                 <h4>Live Streaming Analytics</h4>
+                                 <p>Point your default connected camera frame toward road networks or physical signs to evaluate automated sign detections dynamically via computerized inference models.</p>
+                                 <div class="text-center" style="margin-top: 20px; background: #000; border-radius: 4px; padding: 10px;">
+                                     <img src="{{ url_for('video_feed') }}" alt="Live Webcam Prediction Stream" class="img-fluid" style="max-height: 480px; width: 100%; object-fit: contain; border: 1px solid #333;">
+                                 </div>
+                            </div>
+                            {% else %}
+                            <div class="single_event_text_single" style="margin-bottom: 30px;">
+                                 <h4>Upload Image for Detection</h4>
+                                 <p>Select a clear road image containing traffic markers, structural speed indicators, warnings, or regulatory signals to extract classifications via computer vision frameworks.</p>
+                                 
+                                 <div class="review-form" style="margin-top: 20px;">
+                                     <form action="/predict?mode=upload" method="POST" enctype="multipart/form-data" class="row client-form align-items-center">
+                                         <div class="col-md-8 col-12" style="margin-bottom: 15px;">
+                                             <input type="file" name="test_image" accept="image/*" required style="padding: 10px; border: 1px dashed #ccc; width: 100%;">
+                                         </div>
+                                         <div class="col-md-4 col-12" style="margin-bottom: 15px;">
+                                             <button type="submit" class="custom-button rounded" style="width: 100%;">Analyze Sign</button>
+                                         </div>
+                                     </form>
+                                 </div>
+                            </div>
+                            
+                            {% if user_image or prediction_executed %}
+                            <div class="single_event_text_single">
+                                <h4 style="border-bottom: 2px solid #f1f1f1; padding-bottom: 10px;">Detection Results</h4>
+                                
+                                <div class="text-center" style="margin: 25px 0;">
+                                    <img alt="Detected Traffic Sign Bounding Boxes" class="img-fluid" src="{{ url_for('static', filename=user_image) }}" style="border: 2px solid #ddd; max-height: 500px; border-radius: 4px;"/>
+                                </div>
+                                
+                                <div class="course-details-content section-bg" style="padding: 20px; border-radius: 4px;">
+                                    <ul class="nav nav-tabs" role="tablist">
+                                        <li class="nav-item">
+                                            <a href="#breakdown" class="nav-link active" data-bs-toggle="tab">Itemized Breakdown</a>
+                                        </li>
+                                    </ul>
+                                    <div class="tab-content" id="myTabContent" style="background: #fff; padding: 15px; border: 1px solid #dee2e6; border-top: none;">
+                                        <div class="tab-pane show fade active" id="breakdown">
+                                            <div class="overview">
+                                                {% if prediction_text %}
+                                                    <p class="alert alert-info"><strong>{{ prediction_text }}</strong></p>
+                                                {% endif %}
+                                                
+                                                <div class="table-responsive">
+                                                    <table class="table" style="width: 100%; margin-top: 15px;">
+                                                        <thead>
+                                                            <tr>
+                                                                <th style="width: 30%;"><strong>Traffic Sign Class</strong></th>
+                                                                <th style="width: 20%;"><strong>Confidence Metric</strong></th>
+                                                                <th style="width: 50%;"><strong>Real-time Driving Instruction</strong></th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {% if detected_items %}
+                                                                {% for item in detected_items %}
+                                                                <tr>
+                                                                    <td><i class="fa fa-tag text-primary"></i> {{ item.label }}</td>
+                                                                    <td><span class="badge bg-secondary" style="padding: 6px 10px;">{{ item.confidence }}%</span></td>
+                                                                    <td><i class="fa fa-bell text-warning"></i> {{ item.recommendation }}</td>
+                                                                </tr>
+                                                                {% endfor %}
+                                                            {% else %}
+                                                                <tr>
+                                                                    <td colspan="3" class="text-center">Results compiled successfully. Look at the bounding boxes highlighted on the image block above.</td>
+                                                                </tr>
+                                                            {% endif %}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endif %}
+                            
+                        </div></div><div class="col-lg-4 col-sm-4 col-xs-12">
+                        <div class="course_features">
+                            <h3>Supported Classes</h3>
+                            <ul style="max-height: 480px; overflow-y: auto; padding-right: 5px;">
+                                <li><i class="fa fa-exclamation-triangle"></i> Hazard</li>
+                                <li><i class="fa fa-arrow-left"></i> L (Left)</li>
+                                <li><i class="fa fa-ban"></i> No Entry</li>
+                                <li><i class="fa fa-arrow-right"></i> R (Right)</li>
+                                <li><i class="fa fa-refresh"></i> Round-About</li>
+                                <li><i class="fa fa-car"></i> Speed Bump Ahead</li>
+                                <li><i class="fa fa-dashboard"></i> Speed Limit -100-</li>
+                                <li><i class="fa fa-dashboard"></i> Speed Limit -60-</li>
+                                <li><i class="fa fa-dashboard"></i> Speed Limit -70-</li>
+                                <li><i class="fa fa-dashboard"></i> Speed Limit -80-</li>
+                                <li><i class="fa fa-dashboard"></i> Speed Limit 30</li>
+                                <li><i class="fa fa-stop-circle"></i> Stop</li>
+                                <li><i class="fa fa-undo"></i> Do Not Turn L</li>
+                                <li><i class="fa fa-repeat"></i> Do Not Turn R</li>
+                                <li><i class="fa fa-circle" style="color: green;"></i> Green Traffic Light</li>
+                                <li><i class="fa fa-circle" style="color: red;"></i> Red Traffic Light</li>
+                                <li><i class="fa fa-circle" style="color: orange;"></i> Yellow Traffic Light</li>
+                                <li><i class="fa fa-share"></i> Yield Sign</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sidebar-post">
+                            <div class="sidebar_title"><h4>Pipeline Framework</h4></div>
+                            <div class="single_category">
+                                <ul>
+                                    <li><a href="#">Model: YOLOv8 Engine</a></li>
+                                    <li><a href="#">BBox Resolution: 640px</a></li>
+                                    <li><a href="#">Confidence Threshold: 0.45</a></li>
+                                    <li><a href="#">Processing latency: ~42ms</a></li>
+                                </ul>
+                            </div></div></div></div></div></section>
+{% endblock body %}

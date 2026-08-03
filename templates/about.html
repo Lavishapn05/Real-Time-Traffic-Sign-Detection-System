@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+{% block body %}
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header py-6 my-6 mt-0 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container text-center">
+            <h1 class="display-4 text-white animated slideInDown mb-4">About Us</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
+                    <li class="breadcrumb-item text-primary active" aria-current="page">About</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- About Start -->
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="row g-5">
+
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="position-relative overflow-hidden ps-5 pt-5 h-100" style="min-height: 400px;">
+                    <img class="position-absolute w-100 h-100" src="/static/img/traffic-4.jpg" alt="" style="object-fit: cover;">
+                    <img class="position-absolute top-0 start-0 bg-white pe-3 pb-3" src="/static/img/traffic-11.jpg" alt="" style="width: 200px; height: 200px;">
+                </div>
+            </div>
+
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="h-100">
+
+                    <h6 class="text-primary text-uppercase mb-2">
+                        About Us
+                    </h6>
+
+                    <h1 class="display-6 mb-4">
+                        AI-Powered Traffic Sign Detection System
+                    </h1>
+
+                    <p>
+                        Traffic Sign Detection is a deep learning-based computer vision application designed to automatically detect and classify traffic signs from road images. The system helps improve road safety by recognizing important traffic signs accurately and efficiently.
+                    </p>
+
+                    <p class="mb-4">
+                        Using a trained Convolutional Neural Network (CNN), the application predicts multiple traffic sign categories such as Stop, Speed Limit, No Entry, Traffic Lights, Round About, Yield Sign, Hazard Signs, and more from uploaded images or live camera input.
+                    </p>
+
+                    <div class="row g-2 mb-4 pb-2">
+
+                        <div class="col-sm-6">
+                            <i class="fa fa-check text-primary me-2"></i>
+                            Deep Learning Model
+                        </div>
+
+                        <div class="col-sm-6">
+                            <i class="fa fa-check text-primary me-2"></i>
+                            Real-Time Detection
+                        </div>
+
+                        <div class="col-sm-6">
+                            <i class="fa fa-check text-primary me-2"></i>
+                            Image Classification
+                        </div>
+
+                        <div class="col-sm-6">
+                            <i class="fa fa-check text-primary me-2"></i>
+                            High Prediction Accuracy
+                        </div>
+
+                    </div>
+
+                    <div class="row g-4">
+
+                        <div class="col-sm-12">
+                            <div class="d-inline-flex align-items-center btn btn-outline-primary border-2 p-2">
+
+                                <span class="flex-shrink-0 btn-square bg-primary">
+                                    <i class="fa fa-traffic-light text-white"></i>
+                                </span>
+
+                                <span class="px-3">
+                                    Detect • Classify • Improve Road Safety
+                                </span>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- About End -->
+
+    <div class="container-xxl py-6">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h6 class="text-primary text-uppercase mb-2">Supported Signs</h6>
+            <h1 class="display-6 mb-4">Smart Recognition for Safer Driving</h1>
+        </div>
+
+        <div id="trafficSignCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="false">
+            <div class="carousel-inner">
+
+                <div class="carousel-item active">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/stop.jpg" alt="Stop Sign" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Stop</h4>
+                                <p class="mb-0 text-muted">Compulsory check point forcing drivers to bring the wheels to a complete rest.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/no_entry.jpg" alt="No Entry" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">No Entry</h4>
+                                <p class="mb-0 text-muted">Regulatory constraint signaling forbidden entry for all standard vehicular traffic.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/hazard.jpg" alt="Hazard" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Hazard</h4>
+                                <p class="mb-0 text-muted">Identifies general upcoming hazards or road conditions requiring heightened driver caution.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/right.jpg" alt="Right Turn" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Right</h4>
+                                <p class="mb-0 text-muted">Indicates a sharp right turn profile or compulsory right track ahead.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/left.jpg" alt="Left Turn" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Left</h4>
+                                <p class="mb-0 text-muted">Indicates a sharp left bend or compulsory left alignment tracking ahead.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/roundabout.jpg" alt="Round-About" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Round-About</h4>
+                                <p class="mb-0 text-muted">Identifies upcoming circular intersection routing rules and distribution loops.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/speed_30.jpg" alt="Speed Limit 30" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Speed Limit -30-</h4>
+                                <p class="mb-0 text-muted">Regulatory restrictive speeds typically applied to school or residential zones.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/speed_60.jpg" alt="Speed Limit 60" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Speed Limit -60-</h4>
+                                <p class="mb-0 text-muted">Regulatory speed constraint indicating a maximum threshold limit of 60 km/h.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/speed_70.jpg" alt="Speed Limit 70" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Speed Limit -70-</h4>
+                                <p class="mb-0 text-muted">Regulatory speed constraint indicating a maximum threshold limit of 70 km/h.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/speed_80.jpg" alt="Speed Limit 80" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Speed Limit -80-</h4>
+                                <p class="mb-0 text-muted">Regulatory speed constraint indicating a maximum threshold limit of 80 km/h.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/speed_100.jpg" alt="Speed Limit 100" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Speed Limit -100-</h4>
+                                <p class="mb-0 text-muted">Regulatory speed constraint indicating a maximum threshold limit of 100 km/h.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/bump.jpg" alt="Speed Bump Ahead" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Speed Bump Ahead</h4>
+                                <p class="mb-0 text-muted">Warning for vertical road surface deflections requiring controlled velocity reduction.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/do_not_turn_left.jpg" alt="Do Not Turn Left" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Do not turn left</h4>
+                                <p class="mb-0 text-muted">Prohibitory direction index preventing any left turning trajectory maneuvers.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/do_not_turn_right.jpg" alt="Do Not Turn Right" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Do not turn right</h4>
+                                <p class="mb-0 text-muted">Prohibitory direction index preventing any right turning trajectory maneuvers.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/yeild.jpg" alt="Yield Sign" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Yield sign</h4>
+                                <p class="mb-0 text-muted">Regulatory instruction to give right-of-way to oncoming traffic channels.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/red.jpg" alt="Red Light" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Red light</h4>
+                                <p class="mb-0 text-muted">Compulsory intersection constraint requiring vehicles to hold position behind lines.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/yellow.jpg" alt="Yellow Light" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Yellow light</h4>
+                                <p class="mb-0 text-muted">Clearing signal path prompting drivers to safely stop before the line changes.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="bg-light text-center p-5 border rounded h-100">
+                                <div class="mb-3">
+                                    <img src="/static/img/green.jpg" alt="Green Light" class="img-fluid" style="max-height: 80px; object-fit: contain;">
+                                </div>
+                                <h4 class="mb-3">Greent light</h4>
+                                <p class="mb-0 text-muted">Interference sign allowing intersection transition paths across active grids.</p>
+                            </div>
+                        </div>  
+                    </div>
+                </div>
+light_yellow
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#trafficSignCarousel" data-bs-slide="prev" style="width: 5%;">
+                <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true" style="padding: 15px;"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#trafficSignCarousel" data-bs-slide="next" style="width: 5%;">
+                <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true" style="padding: 15px;"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+{% endblock body %}
+    
